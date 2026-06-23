@@ -1,0 +1,1372 @@
+
+:root {
+  /* 🎨 COLORES PRINCIPALES - Gradientes para botones y headers */
+  --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+  --warning-gradient: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+  --danger-gradient: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+  --info-gradient: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+  
+  /* 🔴 COLORES BASE - Para estados y elementos sólidos */
+  --primary: #667eea;
+  --secondary: #764ba2;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --info: #3b82f6;
+  --purple: #8b5cf6;
+  
+  /* 🥛 GLASSMORPHISM - Efectos de vidrio esmerilado */
+  --glass-bg: rgba(255, 255, 255, 0.25);
+  --glass-bg-dark: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  --glass-backdrop: rgba(255, 255, 255, 0.7);
+  
+  /* 🌑 SOMBRAS - Diferentes niveles de profundidad */
+  --shadow-sm: 0 2px 10px rgba(0,0,0,0.1);
+  --shadow-md: 0 10px 30px rgba(0,0,0,0.15);
+  --shadow-lg: 0 20px 60px rgba(0,0,0,0.2);
+  --shadow-xl: 0 25px 80px rgba(0,0,0,0.25);
+  
+  /* 📝 TIPOGRAFÍA - Fuentes y tamaños */
+  --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --fs-xs: 0.75rem;    /* Extra small */
+  --fs-sm: 0.875rem;   /* Small */
+  --fs-base: 1rem;     /* Base */
+  --fs-lg: 1.125rem;   /* Large */
+  --fs-xl: 1.25rem;    /* Extra large */
+  --fs-2xl: 1.5rem;    /* 2x large */
+  --fs-3xl: 1.875rem;  /* 3x large */
+  --fs-4xl: 2.25rem;   /* 4x large */
+  
+  /* 📏 ESPACIADO - Sistema de spacing consistente */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4rem;
+  
+  /* ⭕ BORDES - Radios de esquina */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 25px;
+  --radius-full: 50%;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════════════════════════════
+   🧹 RESET Y ESTILOS BASE
+   ═══════════════════════════════════════════════════════════════════════════════════════════════════════ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 🎨 BODY - Fondo degradado y tipografía base */
+body {
+  font-family: var(--font-primary);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+  background-attachment: fixed;
+  min-height: 100vh;
+  color: #1e293b;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ✨ ANIMACIÓN DE ENTRADA - Para el contenedor principal */
+body.loaded .container {
+  animation: slideInUp 1s ease-out;
+}
+
+/* 📦 CONTENEDOR PRINCIPAL - Centrado y responsive */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+  min-height: 100vh;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════════════════════════════
+   🏠 HEADER PRINCIPAL
+   ═══════════════════════════════════════════════════════════════════════════════════════════════════════ */
+   /* LOGO INGENIERIA  */
+
+   .header-LEFT {
+  display: flex;
+  justify-content: flex-end; /* 👈 la manda a la derecha */
+  align-items: center;
+  width: 100%;
+}
+
+.header-LEFT img {
+  width: 200px !important;
+  height: auto;
+  transition: transform 0.3s ease;
+  margin: 0;
+  margin-top: -170px;
+}
+
+.header-LEFT img:hover {
+  transform: scale(1.1);
+}
+
+
+
+header {
+  /* 🥛 Glassmorphism effect */
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--glass-border);
+  padding: var(--space-xl);
+  text-align: center;
+  margin-bottom: var(--space-2xl);
+  box-shadow: var(--shadow-xl);
+  position: relative;
+  overflow: hidden;
+}
+
+/* 🌈 Overlay degradado sutil en header */
+header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--primary-gradient);
+  opacity: 0.1;
+  z-index: 0;
+}
+
+/* 🔒 Z-index para contenido del header */
+header > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* 🎯 LOGO PRINCIPAL */
+.logo {
+  font-size: var(--fs-3xl);
+  font-weight: 800;
+  color: #fff;
+  margin-bottom: var(--space-sm);
+  text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.logo i {
+  margin-right: 1rem;
+  font-size: var(--fs-4xl);
+}
+
+/* 📅 PERÍODO ACADÉMICO */
+.periodo {
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  color: rgba(255,255,255,0.9);
+  margin-bottom: var(--space-xs);
+}
+
+/* 👨‍🏫 DOCENTE */
+.docente {
+  font-size: var(--fs-base);
+  color: rgba(255,255,255,0.8);
+  font-weight: 500;
+}
+
+
+/* ═══════════════════════════════════════════════════════════════════════════════════════════════════════
+   🧭 NAVEGACIÓN - TABS PRINCIPALES
+   ═══════════════════════════════════════════════════════════════════════════════════════════════════════ */
+/* 👨‍🏫 LOGO UPLA */
+
+   .header-right {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.header-right img {
+  width: 150px;
+  height: auto;
+  transition: transform 0.3s ease;
+  margin-top: -170px; /* 👈 sube la imagen */
+}
+
+
+
+/* 📱 CONTENEDOR DE TABS */
+.nav-tabs {
+  display: flex;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--glass-border);
+  padding: var(--space-sm);
+  gap: var(--space-sm);
+  box-shadow: var(--shadow-lg);
+  flex-wrap: wrap;
+}
+
+/* 🖱️ TAB INDIVIDUAL */
+.nav-tab {
+  flex: 1;
+  min-width: 180px;
+  padding: var(--space-md) var(--space-lg);
+  border: none;
+  background: transparent;
+  color: rgba(255,255,255,0.8);
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  font-weight: 500;
+  font-size: var(--fs-base);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+/* ✨ EFECTO HOVER - Slide desde izquierda */
+.nav-tab::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: var(--glass-bg-dark);
+  transition: left 0.4s ease;
+  z-index: -1;
+}
+
+.nav-tab:hover::before {
+  left: 0;
+}
+
+.nav-tab:hover {
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* ✅ TAB ACTIVO */
+.nav-tab.active {
+  background: var(--glass-backdrop);
+  color: white;
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.nav-tab.active::before {
+  left: 0;
+  background: var(--primary-gradient);
+  opacity: 0.3;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════════════════════════════
+   📋 SECCIONES PRINCIPALES
+   ═══════════════════════════════════════════════════════════════════════════════════════════════════════ */
+
+   
+/* 🔒 SECCIÓN OCULTA POR DEFECTO */
+.section {
+  display: none;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.section.active {
+  display: block;
+}
+
+/* 🏷️ HEADER DE CADA SECCIÓN */
+.section-header {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--glass-border);
+  padding: var(--space-xl);
+  text-align: center;
+  margin-bottom: var(--space-xl);
+  box-shadow: var(--shadow-lg);
+}
+
+.section-header i {
+  font-size: var(--fs-3xl);
+  margin-bottom: var(--space-md);
+  display: block;
+}
+
+.section-header h3 {
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  margin-bottom: var(--space-xs);
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.subtitle {
+  color: rgba(255,255,255,0.8);
+  font-weight: 500;
+}
+
+/* 📈 TÍTULOS H2 PRINCIPALES */
+h2 {
+  font-size: var(--fs-4xl);
+  font-weight: 800;
+  margin-bottom: var(--space-xl);
+  text-align: center;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+h2 i {
+  margin-right: 1rem;
+  color: var(--primary);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════════════════════════════
+   📊 INFO GRID - Tarjetas informativas
+   ═══════════════════════════════════════════════════════════════════════════════════════════════════════ */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-lg);
+  margin-top: var(--space-xl);
+}
+
+/* 🃏 TARJETA DE INFORMACIÓN */
+.info-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--glass-border);
+  padding: var(--space-xl);
+  text-align: center;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+  overflow: hidden;
+}
+
+/* 📏 Barra superior de color en tarjetas */
+.info-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--primary-gradient);
+}
+
+.info-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: var(--shadow-xl);
+  border-color: rgba(255,255,255,0.3);
+}
+
+.info-card i {
+  font-size: 3rem;
+  margin-bottom: var(--space-md);
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.info-card h3 {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  margin-bottom: var(--space-sm);
+  color: #1e293b;
+}
+
+.info-card p {
+  color: #64748b;
+  font-weight: 500;
+}
+
+.info-card strong {
+  color: #1e293b;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════════════════════════════
+   📈 SECCIÓN DE PROGRESO
+   ═══════════════════════════════════════════════════════════════════════════════════════════════════════ */
+.progress-section {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--glass-border);
+  padding: var(--space-xl);
+  margin-bottom: var(--space-xl);
+  box-shadow: var(--shadow-lg);
+}
+
+.progress-section h3 {
+  font-size: var(--fs-2xl);
+  margin-bottom: var(--space-md);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* 📊 BARRA DE PROGRESO PRINCIPAL */
+.progress-bar {
+  width: 100%;
+  height: 12px;
+  background: rgba(255,255,255,0.3);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin-bottom: var(--space-lg);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--success-gradient);
+  border-radius: var(--radius-full);
+  transition: width 2s ease-out;
+  box-shadow: 0 0 20px rgba(16,185,129,0.4);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════════════════════════════
+   🎯 CAPACIDADES Y SUMILLA
+   ═══════════════════════════════════════════════════════════════════════════════════════════════════════ */
+.capacidades-sumilla {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border-left: 5px solid var(--success);
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-lg);
+}
+
+.capacidades-sumilla h4 {
+  color: #1e293b;
+  margin-bottom: var(--space-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--fs-lg);
+}
+
+/* 🔳 GRID DE CAPACIDADES */
+.capacidades-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--space-md);
+}
+
+.capacidad-item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  background: rgba(255,255,255,0.5);
+  border-radius: var(--radius-md);
+  transition: all 0.3s ease;
+}
+
+.capacidad-item:hover {
+  background: rgba(255,255,255,0.8);
+  transform: translateX(10px);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════════════════════════════
+   🏆 COMPETENCIAS (Generales y Específicas)
+   ═══════════════════════════════════════════════════════════════════════════════════════════════════════ */
+.competencias-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2xl);
+  margin-top: var(--space-2xl);
+}
+
+/* 🃏 TARJETA DE COMPETENCIA */
+.competencia-card {
+  padding: var(--space-xl);
+  border-radius: var(--radius-xl);
+  border-left: 5px solid;
+  box-shadow: var(--shadow-lg);
+  transition: all 0.4s ease;
+}
+
+/* 🔵 COMPETENCIA GENERAL */
+.competencia-card.general {
+  background: rgba(255, 255, 255, 0.6); /* 👈 más transparente */
+  border-left-color: #4facfe;
+}
+
+.competencia-card.general:hover {
+  background: rgba(79, 172, 254, 0.25);
+  transform: translateY(-5px);
+}
+
+/* 🔴 COMPETENCIA ESPECÍFICA */
+.competencia-card.especifica {
+  background: rgba(255, 255, 255, 0.6); /* 👈 más transparente */
+  border-left-color: #ef4444;
+}
+
+.competencia-card.especifica:hover {
+  background: rgba(245, 101, 101, 0.25);
+  transform: translateY(-5px);
+}
+
+.competencia-card h3 {
+  font-size: var(--fs-xl);
+  margin-bottom: var(--space-lg);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.competencia-card ul {
+  margin: var(--space-lg) 0 0 var(--space-xl);
+}
+
+.competencia-card li {
+  margin-bottom: var(--space-xs);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════════════════════════════
+   📅 TABLA DE PROGRAMACIÓN POR UNIDADES
+   ═══════════════════════════════════════════════════════════════════════════════════════════════════════ */
+/* 🏷️ HEADER DE UNIDAD */
+.unidad-header {
+  background: rgba(102, 126, 234, 0.2);
+  border-left: 5px solid #667eea;
+  border-radius: var(--radius-xl);
+  padding: var(--space-xl);
+  margin-bottom: var(--space-xl);
+  display: flex;
+  align-items: center;
+  gap: var(--space-xl);
+  flex-wrap: wrap;
+}
+
+.unidad-header .icono-titulo {
+  font-size: 2.5rem;
+  color: #667eea;
+}
+
+.unidad-header h3 {
+  font-size: var(--fs-2xl);
+  flex: 1;
+}
+/* 🏷️ BADGE DE UNIDAD (continuación) */
+.unidad-badge {
+  background: var(--success-gradient);
+  color: white;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--radius-xl);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+/* 📋 CONTENEDOR DE TABLA */
+.table-container {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--glass-border);
+  overflow: hidden;
+  box-shadow: var(--shadow-xl);
+}
+
+/* 📊 TABLA PRINCIPAL DE PROGRAMACIÓN */
+.programacion-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+
+/* 🏗️ CABECERAS DE TABLA - Sticky header */
+.programacion-table th {
+  background: var(--primary-gradient);
+  color: white;
+  padding: var(--space-md) var(--space-lg);
+  text-align: left;
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.programacion-table th i {
+  margin-right: var(--space-xs);
+}
+
+/* 📄 CELDAS DE TABLA */
+.programacion-table td {
+  padding: var(--space-md) var(--space-lg);
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  vertical-align: top;
+}
+
+/* 👆 FILAS INTERACTIVAS */
+.week-row {
+  transition: all 0.3s ease;
+  cursor: default;
+}
+
+.week-row.clickable:hover {
+  background: rgba(255,255,255,0.2);
+  transform: scale(1.01);
+}
+
+/* 🔢 BADGE DE SEMANA */
+.week-badge {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: var(--fs-lg);
+  box-shadow: var(--shadow-md);
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.week-badge:hover {
+  transform: scale(1.1) rotate(5deg);
+  box-shadow: var(--shadow-xl);
+}
+
+/* 📝 LISTA DE TÓPICOS */
+.topic-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.topic-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-sm) 0;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  transition: all 0.3s ease;
+}
+
+.topic-item:last-child {
+  border-bottom: none;
+}
+
+.topic-item:hover {
+  padding-left: var(--space-sm);
+  background: rgba(255,255,255,0.1);
+  border-radius: var(--radius-sm);
+}
+
+/* 🔔 ÍCONO DE TÓPICO */
+.topic-icon {
+  font-size: 1.2rem;
+  width: 24px;
+  text-align: center;
+}
+
+/* ➕ BOTÓN DE TÓPICO */
+.topic-btn {
+  background: var(--glass-bg-dark);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-full);
+  width: 32px;
+  height: 32px;
+  color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.topic-btn:hover {
+  background: var(--primary-gradient);
+  transform: scale(1.2) rotate(180deg);
+  box-shadow: 0 5px 15px rgba(102,126,234,0.4);
+}
+
+/* ═══════════════════════════════════════
+   🌄 FONDO GENERAL DE TODA LA PÁGINA
+   ═══════════════════════════════════════ */
+body {
+  margin: 0;
+  padding: 0;
+  background: url('empresa.jpg') center/cover no-repeat fixed;
+  font-family: Arial, sans-serif;
+}
+
+/* ═══════════════════════════════════════
+   📦 CONTENEDOR PRINCIPAL
+   ═══════════════════════════════════════ */
+.topic-content.informacion-empresa {
+  min-height: 100vh;
+  padding: 40px;
+  background: transparent; /* IMPORTANTE */
+}
+
+/* ═══════════════════════════════════════
+   🧾 TEXTO GENERAL
+   ═══════════════════════════════════════ */
+.topic-content.informacion-empresa > * {
+  color: #111;
+  position: relative;
+  z-index: 1;
+}
+
+/* ═══════════════════════════════════════
+   🧩 CAJAS (EFECTO VIDRIO SUAVE)
+   ═══════════════════════════════════════ */
+.topic-content.informacion-empresa .topic-section,
+.topic-content.informacion-empresa .topic-header {
+  background: rgba(255, 255, 255, 0.6);
+  color: #111;
+  backdrop-filter: blur(6px);
+  border-radius: 12px;
+  padding: 15px;
+  margin-bottom: 20px;
+}
+
+/* ═══════════════════════════════════════
+   ✨ OPCIONAL: MEJORAR LEGIBILIDAD
+   ═══════════════════════════════════════ */
+h1, h2, h3 {
+  margin-top: 0;
+}
+
+p {
+  line-height: 1.6;
+}
+
+
+/* 🏷️ TAGS DE ESTRATEGIAS */
+.strategy-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.tag {
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-full);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: white;
+  text-transform: uppercase;
+}
+
+/* 🎨 COLORES DE TAGS */
+.tag.blue { background: #3b82f6; }
+.tag.green { background: #10b981; }
+.tag.purple { background: #8b5cf6; }
+.tag.orange { background: #f59e0b; }
+
+/* 📊 CELDA DE PROGRESO */
+.progress-cell {
+  text-align: center;
+}
+
+/* 📏 BARRA DE PROGRESO PEQUEÑA */
+.progress-bar-small {
+  width: 80px;
+  height: 8px;
+  background: rgba(255,255,255,0.3);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  margin: 0 auto var(--space-xs);
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.progress-fill-small {
+  height: 100%;
+  border-radius: var(--radius-full);
+  transition: width 1s ease-out;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════════════════════════════
+   🪟 MODAL - Ventana emergente
+   ═══════════════════════════════════════════════════════════════════════════════════════════════════════ */
+/* 🌓 OVERLAY DEL MODAL */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.8);
+  backdrop-filter: blur(15px);
+  z-index: 10000;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  animation: modalFadeIn 0.3s ease-out;
+}
+
+/* 🔓 FORZAR DISPLAY FLEX */
+.modal-overlay[style*="display: flex"] {
+  display: flex !important;
+}
+
+/* 📱 CONTENIDO DEL MODAL FONDO DE VER */
+.modal-content {
+  max-width: 950px;
+  max-height: 90vh;
+  width: 95%;
+
+  background: 
+    linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+    url('TEMA1.jpg') center/cover no-repeat;
+
+  backdrop-filter: blur(10px);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-xl);
+  overflow: hidden;
+  animation: modalSlideIn 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ═══════════════════════════════════════
+   🏷️ HEADER - TEXTO BLANCO
+   ═══════════════════════════════════════ */
+.modal-header {
+  position: relative;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 20px;
+
+  background: rgba(255,255,255,0.2);
+  backdrop-filter: blur(20px);
+
+  border-bottom: 1px solid rgba(255,255,255,0.3);
+}
+
+/* TEXTO DEL HEADER */
+.modal-header h2 {
+  color: #ffffff !important; /* 🔥 blanco seguro */
+  font-family: 'Poppins', sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0;
+  text-align: center;
+}
+
+/* BOTÓN CERRAR */
+.modal-close {
+  position: absolute;
+  right: 15px;
+
+  width: 40px;
+  height: 40px;
+
+  border-radius: 50%;
+  border: none;
+
+  background: rgba(255,255,255,0.3);
+  color: white;
+
+  cursor: pointer;
+}
+
+.modal-close:hover {
+  background: rgba(255,255,255,0.5);
+}
+
+/* ═══════════════════════════════════════
+   📄 BODY
+   ═══════════════════════════════════════ */
+.modal-body {
+  padding: 20px;
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+/* ═══════════════════════════════════════
+   👟 FOOTER (ARREGLADO)
+   ═══════════════════════════════════════ */
+.modal-footer {
+  padding: 20px;
+
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+
+  background: transparent; /* 🔥 ahora sí transparente */
+  backdrop-filter: none;   /* 🔥 quita el vidrio */
+  border-top: none;        /* 🔥 quita la línea */
+}
+/* ═══════════════════════════════════════
+   🔘 BOTONES VISIBLES
+   ═══════════════════════════════════════ */
+.modal-footer .btn {
+  padding: 12px 25px;
+  font-size: 15px;
+  font-weight: 600;
+
+  border-radius: 25px;
+  border: none;
+
+  color: white;
+  cursor: pointer;
+
+  box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+  transition: 0.3s;
+}
+
+.modal-footer .btn:hover {
+  transform: scale(1.08);
+}
+
+/* IMPRIMIR */
+.btn-success {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+}
+
+/* COPIAR */
+.btn-warning {
+  background: linear-gradient(135deg, #06b6d4, #0891b2);
+}
+/* ═══════════════════════════════════════════════════════════════════════════════════════════════════════
+   📚 CONTENIDO ESPECÍFICO DE TÓPICOS (Modal)
+   ═══════════════════════════════════════════════════════════════════════════════════════════════════════ */
+.topic-content {
+  font-size: var(--fs-base);
+  line-height: 1.8;
+}
+
+/* 🏷️ HEADER DE TÓPICO */
+.topic-header {
+  padding: var(--space-xl);
+  border-radius: var(--radius-xl);
+  margin-bottom: var(--space-xl);
+  text-align: center;
+  color: white;
+}
+
+/* 🌈 GRADIENTES PARA HEADERS DE TÓPICOS */
+.gradient-red { background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); }
+.gradient-blue { background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%); }
+.gradient-green { background: linear-gradient(135deg, #10b981 0%, #059669 100%); }
+.gradient-purple { background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%); }
+
+/* 📄 SECCIÓN DE TÓPICO */
+.topic-section {
+  background: rgba(255,255,255,0.7);
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-lg);
+  border-left: 4px solid;
+}
+
+.topic-section h4 {
+  color: inherit;
+  margin-bottom: var(--space-md);
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  font-size: var(--fs-lg);
+}
+
+/* 🔳 GRIDS DE CONTENIDO */
+.features-grid,
+.components-grid,
+.activities-grid,
+.systems-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+
+/* 🃏 TARJETAS DE CONTENIDO */
+.feature-card,
+.component-card,
+.activity-card,
+.system-card {
+  background: rgba(255,255,255,0.9);
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  text-align: center;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-sm);
+}
+
+.feature-card:hover,
+.component-card:hover,
+.activity-card:hover,
+.system-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+}
+
+.feature-card i,
+.component-card i,
+.activity-card i {
+  font-size: 3rem;
+  margin-bottom: var(--space-md);
+  display: block;
+}
+
+.feature-card h6,
+.component-card h5 {
+  margin-bottom: var(--space-sm);
+  font-weight: 700;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════════════════════════════
+   🏗️ PIRÁMIDES JERÁRQUICAS
+   ═══════════════════════════════════════════════════════════════════════════════════════════════════════ */
+/* 🔺 PIRÁMIDE DE JERARQUÍA */
+.hierarchy-pyramid,
+.systems-pyramid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: var(--space-xl) 0;
+  font-size: 1.3rem;
+}
+
+.level,
+.pyramid-level {
+  padding: 1rem 2rem;
+  border-radius: var(--radius-xl);
+  color: white;
+  font-weight: bold;
+  min-width: 200px;
+  text-align: center;
+}
+
+/* 🎨 NIVELES ESTRATÉGICOS */
+.estrategica { background: #ef4444; }
+.tactica { background: #f59e0b; }
+.operativa { background: #10b981; }
+
+/* 🔴🔵🟡 NIVELES DE SISTEMAS */
+.ess { background: #ef4444; }
+.sgc { background: #f59e0b; }
+.tps { background: #3b82f6; }
+
+/* 📱🔧💾 BORDES SUPERIORES DE CATEGORÍAS */
+.hardware { border-top: 4px solid #ef4444; }
+.software { border-top: 4px solid #3b82f6; }
+.data { border-top: 4px solid #f59e0b; }
+.procedures { border-top: 4px solid #10b981; }
+.people { border-top: 4px solid #8b5cf6; }
+
+.tps { border-top: 4px solid #3b82f6; }
+.sgc { border-top: 4px solid #f59e0b; }
+.ess { border-top: 4px solid #ef4444; }
+
+/* ═══════════════════════════════════════════════════════════════════════════════════════════════════════
+   ✨ ANIMACIONES - Keyframes
+   ═══════════════════════════════════════════════════════════════════════════════════════════════════════ */
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-50px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════════════════════════════
+   📱 RESPONSIVE DESIGN - Media Queries
+   ═══════════════════════════════════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 768px) {
+  /* 📦 Contenedor más compacto */
+  .container {
+    padding: 1rem;
+  }
+  
+  /* 📱 Tabs en columna */
+  .nav-tabs {
+    flex-direction: column;
+  }
+  
+  .nav-tab {
+    min-width: auto;
+  }
+  
+  /* 📊 Competencias en columna */
+  .competencias-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-lg);
+  }
+  
+  /* 🔳 Grids de contenido en columna */
+  .features-grid,
+  .components-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  /* 📋 Tabla responsive */
+  .programacion-table {
+    font-size: var(--fs-xs);
+  }
+  
+  .programacion-table th,
+  .programacion-table td {
+    padding: var(--space-sm);
+  }
+  
+  /* 📝 Items de tópicos apilados */
+  .topic-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-xs);
+  }
+}
+
+@media (max-width: 480px) {
+  /* 📱 Modal full-width en móviles */
+  .modal-content {
+    margin: 1rem;
+    width: calc(100% - 2rem);
+  }
+  
+  .modal-body {
+    padding: var(--space-lg);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════════════════════════════
+   🖱️ SCROLLBAR PERSONALIZADA GLOBAL
+   ═══════════════════════════════════════════════════════════════════════════════════════════════════════ */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.1);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.3);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255,255,255,0.5);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════════════════════════════
+   🎭 EFECTOS HOVER GLOBALES - Transiciones suaves
+   ═══════════════════════════════════════════════════════════════════════════════════════════════════════ */
+.info-card,
+.competencia-card,
+.feature-card,
+.component-card,
+.topic-section {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.info-card:hover,
+.competencia-card:hover,
+.feature-card:hover,
+.component-card:hover,
+.topic-section:hover {
+  transform: translateY(-5px);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════════════════════════════
+/* ═══════════════════════════════════════════════════════════════════════════════════════════════════════
+   🖨️ ESTILOS PARA IMPRESIÓN
+   ═══════════════════════════════════════════════════════════════════════════════════════════════════════ */
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+
+  .modal-overlay,
+  .nav-tabs,
+  .topic-btn,
+  .modal-footer {
+    display: none !important;
+  }
+
+  .modal-content {
+    box-shadow: none;
+    border: 1px solid #ccc;
+  }
+}
+
+  /* ═══════════════════════════════
+   🌈 DISEÑO MODERNO CLARO PRO
+   ═══════════════════════════════ */
+
+.gradient-soft {
+  background: linear-gradient(135deg, #e0f2fe, #f0f9ff);
+  color: #1e3a8a;
+  border-radius: 15px;
+}
+
+/* PIRÁMIDE */
+.systems-pyramid.modern .pyramid-level {
+  width: 65%;
+  padding: 12px;
+  border-radius: 20px;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.systems-pyramid.modern .tps { background: #e0f2fe; }
+.systems-pyramid.modern .sgc { background: #dbeafe; }
+.systems-pyramid.modern .ess { background: #ede9fe; }
+
+/* TARJETAS */
+.systems-grid.modern .system-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 18px;
+  border: 1px solid #e5e7eb;
+  transition: 0.3s;
+}
+
+.systems-grid.modern .system-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+}
+
+/* COLORES */
+
+.system-card h5 {
+  font-size: 16px;
+  margin-bottom: 5px;
+}
+
+.system-card ul {
+  padding-left: 15px;
+  font-size: 14px;
+}
+
+/* SUBTÍTULO */
+.subtitle {
+  font-size: 12px;
+  color: #6b7280;
+  margin-bottom: 8px;
+}
+
+/* CAJAS */
+.soft-box {
+  background: #f8fafc;
+  border-radius: 15px;
+  padding: 15px;
+}
+
+/* 🌈 COMPONENTES - ESTILO MODERNO CLARO SEMANA 1 TEMA 4 */
+
+.components-grid.modern {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+}
+
+/* TARJETAS */
+.component-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 18px;
+  text-align: center;
+  border: 1px solid #e5e7eb;
+  transition: 0.3s;
+}
+
+.component-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+}
+
+/* ICONOS */
+.component-card i {
+  font-size: 30px;
+  margin-bottom: 10px;
+}
+
+/* COLORES SUAVES */
+.component-card.hardware { 
+    border-top: 5px solid #0ea5e9; /* 🔵 azul brillante */
+}
+
+.component-card.software { 
+    border-top: 5px solid #7c3aed; /* 🟣 violeta moderno */
+}
+
+.component-card.data { 
+    border-top: 5px solid #f97316; /* 🟠 naranja vivo */
+}
+
+.component-card.procedures { 
+    border-top: 5px solid #22c55e; /* 🟢 verde fuerte */
+}
+
+.component-card.people { 
+    border-top: 5px solid #ec4899; /* 🌸 rosado vibrante */
+}
+
+/* SUBTÍTULO */
+.subtitle {
+  font-size: 12px;
+  color: #6b7280;
+  margin-bottom: 8px;
+}
+
+/* CAJAS SUAVES */
+.soft-box {
+  background: #f8fafc;
+  border-radius: 15px;
+  padding: 15px;
+}
+
